@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============ SEO / META ============ -->
+  <title>Balakumar J P — Frontend Engineer</title>
+  <meta name="description" content="Balakumar J P — Frontend Engineer building production-grade crypto trading platforms, real-time systems, and AI-assisted tooling. React · Angular · Node.js." />
+  <meta name="author" content="Balakumar J P" />
+  <meta name="theme-color" content="#08090c" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Balakumar J P — Frontend Engineer" />
+  <meta property="og:description" content="I build production-grade trading platforms, real-time systems, and AI-assisted tooling." />
+  <meta property="og:image" content="og-image.png" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Balakumar J P — Frontend Engineer" />
+  <meta name="twitter:description" content="I build production-grade trading platforms, real-time systems, and AI-assisted tooling." />
+  <meta name="twitter:image" content="og-image.png" />
+
+  <!-- Favicon (inline SVG placeholder — swap with your own favicon.svg) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='sans-serif' fill='%235eead4'>B</text></svg>" />
+
+  <!-- ============ FONTS ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ============ STYLES ============ -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ============ IMPORT MAP (Three.js + addons) ============ -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__name">BALAKUMAR&nbsp;J&nbsp;P</span>
+      <div class="loader__bar"><span class="loader__fill" id="loaderFill"></span></div>
+      <span class="loader__pct" id="loaderPct">0%</span>
+    </div>
+  </div>
+
+  <!-- ============ TEXTURE OVERLAYS ============ -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot" id="cursorDot"></div>
+    <div class="cursor__ring" id="cursorRing"></div>
+  </div>
+
+  <!-- ============ 3D HERO CANVAS (fixed, behind content) ============ -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__brand" data-cursor="hover" aria-label="Home">
+      <span class="nav__brand-mark">B</span>
+      <span class="nav__brand-text">Balakumar&nbsp;J&nbsp;P</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about"      data-cursor="hover" class="nav__link">About</a>
+      <a href="#skills"     data-cursor="hover" class="nav__link">Skills</a>
+      <a href="#experience" data-cursor="hover" class="nav__link">Experience</a>
+      <a href="#projects"   data-cursor="hover" class="nav__link">Projects</a>
+      <a href="#contact"    data-cursor="hover" class="nav__link">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav__cta btn btn--ghost" data-cursor="hover" data-magnetic>Let's talk</a>
+
+    <button class="nav__burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#about"      class="mobile-menu__link">About</a>
+    <a href="#skills"     class="mobile-menu__link">Skills</a>
+    <a href="#experience" class="mobile-menu__link">Experience</a>
+    <a href="#projects"   class="mobile-menu__link">Projects</a>
+    <a href="#contact"    class="mobile-menu__link">Contact</a>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__inner">
+        <span class="hero__chip glass" data-reveal>
+          <span class="hero__chip-dot"></span>
+          Madurai, Tamil Nadu, India
+        </span>
+
+        <h1 class="hero__title">
+          <span class="line"><span data-split>Balakumar</span></span>
+          <span class="line"><span data-split>J P</span></span>
+        </h1>
+
+        <div class="hero__role">
+          <span class="hero__role-static">Frontend Engineer</span>
+          <span class="hero__role-sep">—</span>
+          <span class="hero__role-rotator" id="rotator" aria-live="polite"></span>
+        </div>
+
+        <p class="hero__hook" data-reveal>
+          I build production-grade trading platforms, real-time systems,
+          and AI-assisted tooling.
+        </p>
+
+        <div class="hero__cta" data-reveal>
+          <a href="#projects" class="btn btn--primary" data-cursor="hover" data-magnetic>
+            View Work <span class="btn__arrow">↗</span>
+          </a>
+          <a href="#contact" class="btn btn--ghost" data-cursor="hover" data-magnetic>
+            Get in Touch
+          </a>
+          <a href="https://github.com/balakumar-jp" target="_blank" rel="noopener"
+             class="btn btn--ghost" data-cursor="hover" data-magnetic>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll down" data-cursor="hover">
+        <span>Scroll</span>
+        <span class="hero__scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container">
+        <p class="section__eyebrow" data-reveal>01 — About</p>
+        <div class="about__grid">
+          <div class="about__text">
+            <h2 class="section__title" data-split-lines>
+              I turn complex, real-time financial systems into interfaces people trust.
+            </h2>
+            <div class="about__body">
+              <p data-reveal>
+                I built and maintain a <strong>Binance-equivalent crypto exchange</strong> in
+                production — real-time order books, WebSocket price feeds from Binance &amp; OKX,
+                and trading dashboards delivered to multiple enterprise clients. I'm currently
+                leading its <strong>Angular → React migration</strong> while keeping the live
+                platform fully stable.
+              </p>
+              <p data-reveal>
+                I was the <strong>sole frontend developer</strong> on a separate off-ramp
+                platform, building it end-to-end. I'm comfortable across the full MERN stack
+                with GraphQL, JWT auth, KYC integration, and AI-assisted dev workflows
+                (BMAD + Claude + Antigravity). Right now I'm deepening my Node.js and
+                micro-frontend architecture to step fully into full-stack roles.
+              </p>
+            </div>
+          </div>
+
+          <div class="about__stats">
+            <div class="stat glass" data-reveal data-tilt>
+              <span class="stat__num" data-count="6" data-suffix="">0</span>
+              <span class="stat__label">Enterprise clients served</span>
+            </div>
+            <div class="stat glass" data-reveal data-tilt>
+              <span class="stat__num" data-count="2" data-suffix="+">0</span>
+              <span class="stat__label">Production platforms</span>
+            </div>
+            <div class="stat glass" data-reveal data-tilt>
+              <span class="stat__num" data-count="2024" data-suffix="" data-plain>0</span>
+              <span class="stat__label">Career started</span>
+            </div>
+            <div class="stat glass" data-reveal data-tilt>
+              <span class="stat__num" data-count="1" data-suffix="">0</span>
+              <span class="stat__label">Platform built solo, end-to-end</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <p class="section__eyebrow" data-reveal>02 — Skills</p>
+        <h2 class="section__title" data-split-lines>The toolkit I ship with.</h2>
+
+        <div class="skills__grid" id="skillsGrid">
+          <!-- Cards injected by main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section experience" id="experience">
+      <div class="container">
+        <p class="section__eyebrow" data-reveal>03 — Experience</p>
+        <h2 class="section__title" data-split-lines>Where I've built.</h2>
+
+        <div class="timeline" id="timeline">
+          <span class="timeline__line"><span class="timeline__line-fill" id="timelineFill"></span></span>
+
+          <!-- Item 1 -->
+          <article class="timeline__item" data-reveal>
+            <span class="timeline__node"></span>
+            <div class="timeline__card glass" data-tilt>
+              <div class="timeline__head">
+                <h3 class="timeline__role">Software Engineer — Frontend</h3>
+                <span class="timeline__date">Sep 2024 – Present</span>
+              </div>
+              <p class="timeline__org">InnBlockchain Pvt. Ltd. · Madurai, TN</p>
+              <ul class="timeline__points">
+                <li>Built and maintained a production-grade <strong>Binance-equivalent crypto exchange</strong> in Angular — real-time order books, live price tickers, and trading dashboards on Binance/OKX WebSocket feeds; delivered to 5–6 clients with custom feature modules, payment-gateway and ledger integrations per client.</li>
+                <li>Led the <strong>Angular → React migration</strong> — converting existing components and building new React features while keeping the live platform fully stable.</li>
+                <li>Sole frontend developer on an <strong>off-ramp platform (React)</strong>, built end-to-end: payment/withdrawal flows, bank &amp; fiat integration screens, transaction-history dashboards, dynamic KYC via Sumsub iframe, and OAuth 2.0 social login (Google &amp; Apple).</li>
+                <li>Implemented JWT auth with access/refresh token handling, HTTP interceptors, and protected route navigation across multiple products.</li>
+                <li>Integrated GraphQL (Apollo Client) for reactive data fetching and REST APIs for third-party crypto/payment services; used Web Workers + Angular OnPush to optimize rendering under real-time data loads.</li>
+                <li>Built a crypto wallet admin panel via AI-assisted workflow (BMAD + Claude + Antigravity) — scaffolded at 90%+ accuracy, then reviewed, validated and shipped to production quality with role-based access control.</li>
+                <li>Contributed to CI/CD via Jenkins; collaborated with backend engineers on API design, performance and architecture.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="timeline__item" data-reveal>
+            <span class="timeline__node"></span>
+            <div class="timeline__card glass" data-tilt>
+              <div class="timeline__head">
+                <h3 class="timeline__role">Frontend Developer (Trainee)</h3>
+                <span class="timeline__date">Apr 2024 – Sep 2024</span>
+              </div>
+              <p class="timeline__org">Supreme Technologies · Chennai, TN</p>
+              <ul class="timeline__points">
+                <li>Built Angular components, responsive layouts and routing workflows across multiple product modules in a startup environment.</li>
+                <li>Translated Figma/design mockups into clean, functional interfaces alongside designers and content teams.</li>
+                <li>Built a strong practical foundation in Angular, TypeScript, RxJS and component-based architecture.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <p class="section__eyebrow" data-reveal>04 — Selected Work</p>
+        <h2 class="section__title" data-split-lines>Things I've shipped.</h2>
+
+        <div class="projects__grid" id="projectsGrid">
+          <!-- Cards injected by main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section education" id="education">
+      <div class="container">
+        <p class="section__eyebrow" data-reveal>05 — Education</p>
+        <h2 class="section__title" data-split-lines>Foundations.</h2>
+
+        <div class="education__grid">
+          <article class="edu glass" data-reveal data-tilt>
+            <span class="edu__date">Jun 2023 – Sep 2023</span>
+            <h3 class="edu__title">MERN Stack Development</h3>
+            <p class="edu__org">Elysium Academy · Madurai, TN</p>
+            <p class="edu__desc">Full-stack JavaScript training (React, Node.js, Express.js, MongoDB) — the foundation that launched my IT career.</p>
+          </article>
+
+          <article class="edu glass" data-reveal data-tilt>
+            <span class="edu__date">Aug 2020 – May 2023</span>
+            <h3 class="edu__title">B.Sc. Chemistry</h3>
+            <p class="edu__org">Sourashtra College · Madurai, TN</p>
+            <p class="edu__desc">Transitioned into software engineering through self-driven learning and structured full-stack training.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container contact__inner">
+        <p class="section__eyebrow" data-reveal>06 — Contact</p>
+        <h2 class="contact__headline" data-split-lines>Let's build something.</h2>
+        <p class="contact__sub" data-reveal>
+          Open to full-stack and senior frontend roles. Have a real-time system,
+          a crypto platform, or an ambitious product idea? Let's talk.
+        </p>
+
+        <a href="mailto:balakumarjp2003@gmail.com" class="btn btn--glow" data-cursor="hover" data-magnetic data-reveal>
+          balakumarjp2003@gmail.com <span class="btn__arrow">↗</span>
+        </a>
+
+        <div class="contact__links" data-reveal>
+          <a href="mailto:balakumarjp2003@gmail.com" data-cursor="hover">Email</a>
+          <a href="tel:+918807061136" data-cursor="hover">+91 88070 61136</a>
+          <a href="https://linkedin.com/in/balakumarjp" target="_blank" rel="noopener" data-cursor="hover">LinkedIn</a>
+          <a href="https://github.com/balakumar-jp" target="_blank" rel="noopener" data-cursor="hover">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__brand">Balakumar&nbsp;J&nbsp;P</span>
+      <span class="footer__meta">Designed &amp; built in Madurai · © <span id="year"></span></span>
+      <a href="#hero" class="footer__top" data-cursor="hover">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ SCROLL PROGRESS ============ -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ============ LIBRARIES (CDN) ============ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+
+  <!-- App -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>
